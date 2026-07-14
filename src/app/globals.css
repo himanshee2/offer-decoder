@@ -1,0 +1,57 @@
+@import "tailwindcss";
+
+/*
+  Design language: "the offer letter, decoded."
+  Ink navy + paper + a wax-seal gold accent — deliberately evokes an official
+  document being reviewed, not a generic SaaS dashboard.
+*/
+:root {
+  --paper: #f3f2ec;
+  --paper-line: #e2e0d4;
+  --ink: #16213a;
+  --ink-soft: #3a4a68;
+  --seal: #b8863a;
+  --seal-soft: #e8d3ab;
+  --good: #2f6b48;
+  --good-bg: #e4efe7;
+  --warn: #a06a1f;
+  --warn-bg: #f5ead2;
+  --bad: #a3372f;
+  --bad-bg: #f6e2df;
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-paper-line: var(--paper-line);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-seal: var(--seal);
+  --color-seal-soft: var(--seal-soft);
+  --color-good: var(--good);
+  --color-good-bg: var(--good-bg);
+  --color-warn: var(--warn);
+  --color-warn-bg: var(--warn-bg);
+  --color-bad: var(--bad);
+  --color-bad-bg: var(--bad-bg);
+  --font-display: var(--font-fraunces);
+  --font-sans: var(--font-inter);
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans), Arial, Helvetica, sans-serif;
+}
+
+/* Visible keyboard focus for accessibility — never remove outlines. */
+:focus-visible {
+  outline: 2px solid var(--seal);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,51 @@
+// Prisma schema — the single source of truth for our database structure.
+// Run `npx prisma migrate dev --name init` after setting DATABASE_URL to create these tables.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+}
+
+model User {
+  id            String    @id @default(cuid())
+  name          String?
+  email         String    @unique
+  passwordHash  String
+  createdAt     DateTime  @default(now())
+  offers        Offer[]
+}
+
+model Offer {
+  id              String    @id @default(cuid())
+  userId          String
+  user            User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  companyName     String
+  roleTitle       String
+  rawText         String    @db.Text   // original pasted/extracted offer letter text
+  ctcAnnual       Float?               // total CTC per year, in INR
+  fixedAnnual     Float?
+  variableAnnual  Float?
+  bonusAnnual     Float?
+  pfEmployerAnnual Float?
+  gratuityAnnual  Float?
+  noticePeriodDays Int?
+  bondMonths      Int?
+  inHandMonthly   Float?              // computed, not AI-guessed
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+  flags           Flag[]
+}
+
+model Flag {
+  id          String   @id @default(cuid())
+  offerId     String
+  offer       Offer    @relation(fields: [offerId], references: [id], onDelete: Cascade)
+  severity    String   // "low" | "medium" | "high"
+  title       String
+  explanation String   @db.Text
+  createdAt   DateTime @default(now())
+}
