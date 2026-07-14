@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { getCurrentUser } from "@/lib/auth";
 import { prisma } from "@/lib/db";
@@ -35,7 +36,15 @@ export default async function OfferDetailPage({
             <h1 className="font-display text-2xl font-semibold">{offer.companyName}</h1>
             <p className="text-ink-soft">{offer.roleTitle}</p>
           </div>
-          <DeleteOfferButton offerId={offer.id} />
+          <div className="flex items-center gap-4">
+            <Link
+              href={`/offers/${offer.id}/edit`}
+              className="text-sm text-seal hover:underline font-medium"
+            >
+              Edit
+            </Link>
+            <DeleteOfferButton offerId={offer.id} />
+          </div>
         </div>
 
         {breakdown ? (
